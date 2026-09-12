@@ -40,8 +40,8 @@ Each stage has a required artifact. A stage without its artifact is not done.
    Feature work inside a task follows superpowers:test-driven-development.)
 4. **Per-task two-stage review.** Stage one: spec compliance, the diff does
    what the task says. Stage two: code quality. Findings go back to the same
-   subagent. After each accepted task: update `docs/WORKLOG.md` and commit
-   (REQUIRED SUB-SKILL: handoff).
+   subagent. After each accepted task: update the worklog and commit
+   (REQUIRED SUB-SKILL: handoff, which knows the per-session file layout).
 5. **PR.** Push the branch, open the PR referencing the issue, description
    in the user's voice with no AI attribution.
 6. **Dual PR review.** Two passes over the whole PR, in order:

@@ -35,6 +35,14 @@ its artifact is not done.
    ```
    If requirements are ambiguous, ask the developer now, not after the diff
    exists. Artifact: the claim comment.
+
+   **Read scope.** Context files are read by role, not end to end:
+   `docs/WORKLOG.md` front page (`## Next up`) plus the one session file the
+   handoff prompt names under `docs/worklog/`, never the whole directory; a
+   queue file such as `docs/AGENT-QUEUE.md` only for its standing constraints,
+   conflict map and the live lane order, not its dated history; the tracker
+   (`gh`) for what is open, claimed or merged. If a file has grown past that,
+   its trimming is its own issue, not something to work around by skimming.
 2. **Size it, out loud.** One line: "Direct: single-focus change to X" or
    "Orchestrating: multi-task/cross-layer because Y". Judgment call: issues
    that need a plan, several independent tasks, or more than one layer go to
@@ -67,8 +75,11 @@ its artifact is not done.
 6. **PR.** Push and open a PR that closes the issue. Reference style:
    `owner/repo#N (short title)` plus the URL. The user's voice, no AI
    attribution. The PR is the deliverable; the user merges. Artifact: PR URL.
-7. **Record.** REQUIRED SUB-SKILL: handoff, update `docs/WORKLOG.md` with
-   issue#, PR#, and verified status. Comment the PR link on the issue.
+7. **Record.** REQUIRED SUB-SKILL: handoff: a session file under
+   `docs/worklog/` (or the dated section in `docs/WORKLOG.md` on a repo not
+   yet migrated) with issue#, PR#, and verified status, and `## Next up`
+   reconciled as a to-do list, never PR status. Comment the PR link on the
+   issue.
    Artifact: the worklog commit.
 8. **Clean up.** Primary checkout back to main. Remove worktrees you created
    (`git worktree remove <path> && git worktree prune`) and stop everything
