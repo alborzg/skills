@@ -58,6 +58,13 @@ Each stage has a required artifact. A stage without its artifact is not done.
    the evidence to the user.
 8. **Merge gate.** The user reviews the verified run and approves. Only then
    merge. Green CI and clean reviews are inputs to the gate, not the gate.
+   When the lead is asked to review a PR that already carries the two
+   lens reports from step 6, the merge review is one direct pass by the
+   lead over the diff: confirm the fixes the PR body claims actually
+   landed, judge the deviations it declares against the issue, and read
+   the code the lenses were told about by the author. Do not re-dispatch
+   the same lenses; a fresh lens is for one specific finding that needs
+   execution to settle.
 
 ## Rationalization table
 
