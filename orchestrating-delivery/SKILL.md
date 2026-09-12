@@ -34,9 +34,14 @@ Each stage has a required artifact. A stage without its artifact is not done.
    branch. The branch and PR reference it. Artifact: issue number.
 3. **Dispatch.** All implementation happens on a feature branch. Each task
    goes to one Sonnet subagent with a self-contained prompt: the task text,
-   its acceptance check, and the relevant plan excerpt. Parallel dispatch
-   only for tasks with no dependency between them. The lead writes no
-   feature code. (REQUIRED SUB-SKILL: superpowers:subagent-driven-development.
+   its acceptance check, and the relevant plan excerpt. Default is
+   sequential subagents in the one feature worktree: no shared-index races,
+   one deps fetch and compile, and a build tool that serialises on its build
+   directory anyway. Parallel dispatch only for tasks with no dependency
+   between them, and then each subagent gets its own worktree and its own
+   test partition (a shared checkout between concurrent agents is never
+   allowed); weigh that setup cost against what the parallelism buys. The
+   lead writes no feature code. (REQUIRED SUB-SKILL: superpowers:subagent-driven-development.
    Feature work inside a task follows superpowers:test-driven-development.)
 4. **Per-task two-stage review.** Stage one: spec compliance, the diff does
    what the task says. Stage two: code quality. Findings go back to the same
