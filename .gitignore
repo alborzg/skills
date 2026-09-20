@@ -1,0 +1,14 @@
+# This repo holds skills I wrote. Third-party skills installed into this
+# directory by a package manager do not belong in it.
+#
+# `npx skills add <owner>/<repo> --global` resolves the Claude Code global
+# skills path to ~/.claude/skills, which is this working tree. The install
+# lands here whether or not that is what you meant. Ignore each one by name
+# so a vendored copy never gets committed and the repo stays authored work.
+
+/humanizer/
+
+# Installer bookkeeping and symlink targets
+/.skills/
+/node_modules/
+/.DS_Store
