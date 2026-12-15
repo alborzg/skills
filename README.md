@@ -16,6 +16,24 @@ ln -s ~/Projects/skills ~/.claude/skills
 
 After that, every skill is available in any Claude Code session on this machine. Adding a skill is a commit and push — no reinstall needed.
 
+### Other harnesses (Zed, Codex, and anything reading `~/.agents/skills`)
+
+`~/.agents/skills` is the cross-harness skills directory. Keep it a real
+directory, not a symlink to this repo: package-manager installs (`npx skills
+add`) and Zed's skill creator write into it, and those must not land in this
+working tree. Link each portable skill into it instead:
+
+```bash
+mkdir -p ~/.agents/skills
+for s in review-lens next-issue handoff orchestrating-delivery visual-plan visual-recap unslop; do
+  ln -sfn ~/Projects/skills/$s ~/.agents/skills/$s
+done
+```
+
+Zed follows per-skill symlinks (it tests for this). Skip the `cmux-*` skills,
+which only apply inside cmux. When you add a portable skill here, add it to
+that list and re-run the loop.
+
 ---
 
 ## Skills
