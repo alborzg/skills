@@ -27,6 +27,11 @@ breadth.
   observations; another lens owns those.
 - Check the repo root for a `REVIEW.md`; when present it calibrates severity
   and carries repo-specific checks, and it wins over your defaults.
+- Security lens only: when the diff touches prompts, LLM calls, model output,
+  MCP, or tool dispatch, read `../security-audit/AI-AND-LLM.md` (the
+  `security-audit` skill, installed next to this one) and hold findings to its
+  core discipline. Prompt injection alone is not a finding; name the boundary
+  that fails. If that skill is not installed, say so in the findings file.
 
 ## Findings
 

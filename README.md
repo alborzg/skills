@@ -89,3 +89,22 @@ description: Use when [specific triggering conditions]
 |---|---|
 | General / cross-project skills | This repo (`~/Projects/skills`) |
 | Project-specific skills | `<project>/.claude/skills/` in the project repo |
+| Third-party skills | `~/.agents/skills/<name>`, symlinked here by the installer and gitignored by name |
+
+### Third-party skills
+
+Installed whole from upstream, never committed here:
+
+| Skill | Source | Use |
+|---|---|---|
+| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | Rewrites AI-sounding prose |
+| `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Security review; `review-lens` reads its LLM guide |
+| `unslop-anything` | [erkamyaman/unslop-anything](https://github.com/erkamyaman/unslop-anything) | Finds and fixes AI-looking UI in apps and sites |
+
+```bash
+npx skills add <owner>/<repo> -g -s <name> -a claude-code universal --symlink -y
+```
+
+`universal` puts the real directory in `~/.agents/skills`, which Zed and Codex
+read. `claude-code` adds the symlink here. Add `/<name>` to `.gitignore` for each
+new one.

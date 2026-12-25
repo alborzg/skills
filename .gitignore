@@ -12,6 +12,8 @@
 # the symlink untracked and visible in git status.
 
 /humanizer
+/security-audit
+/unslop-anything
 
 # Installer bookkeeping and symlink targets
 /.skills
